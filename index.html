@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olaoluwa Foods · African Cuisine & Pastries</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fefaf5;
+            color: #2e241f;
+            line-height: 1.5;
+        }
+
+        /* warm, earthy palette inspired by African textiles */
+        :root {
+            --terracotta: #b55b3e;
+            --deep-ochre: #c47e3a;
+            --cream: #fef2e4;
+            --spice-brown: #7b4b3a;
+            --olive-green: #5e6b4b;
+            --gold: #e9b35f;
+            --soft-black: #2a1f1a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header & navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--terracotta);
+            line-height: 1.2;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--olive-green);
+            letter-spacing: 1px;
+            word-spacing: 2px;
+        }
+
+        .nav-cta {
+            background: #25D366; /* WhatsApp green */
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-cta i {
+            font-size: 1.2rem;
+        }
+
+        .nav-cta:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+            box-shadow: 0 6px 14px rgba(37, 211, 102, 0.3);
+        }
+
+        /* hero / tagline */
+        .hero {
+            padding: 48px 0 32px 0;
+            background: linear-gradient(145deg, #fffaf4 0%, #fcede5 100%);
+            border-bottom: 1px solid rgba(181, 91, 62, 0.15);
+        }
+
+        .hero-content {
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--soft-black);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 i {
+            color: var(--gold);
+            margin-right: 6px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #4a3f38;
+            background: rgba(255,255,240,0.6);
+            padding: 24px 28px;
+            border-radius: 48px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(181, 91, 62, 0.2);
+            box-shadow: 0 10px 18px -12px rgba(0,0,0,0.12);
+        }
+
+        /* food gallery section — images of listed dishes */
+        .gallery-section {
+            padding: 50px 0 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -12px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            border: 1px solid #f0d5c2;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 30px -12px #a5714e;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            background: #f9e3d6;
+        }
+
+        .gallery-item figcaption {
+            padding: 14px 10px;
+            font-weight: 600;
+            text-align: center;
+            background: #fffcf7;
+            color: var(--spice-brown);
+            font-size: 1rem;
+            border-top: 1px solid #ffe1cf;
+        }
+
+        /* two column sections (dishes & pastries) */
+        .menu-section {
+            padding: 30px 0 30px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            color: var(--spice-brown);
+            letter-spacing: -0.02em;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background: var(--gold);
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .menu-category {
+            background: white;
+            border-radius: 32px;
+            padding: 30px 30px 35px;
+            box-shadow: 0 15px 30px -12px rgba(90, 60, 40, 0.12);
+            transition: all 0.2s;
+            border: 1px solid #f0ded3;
+        }
+
+        .menu-category:hover {
+            box-shadow: 0 25px 35px -14px #ab7e5e40;
+        }
+
+        .cat-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            border-bottom: 2px dashed var(--gold);
+            padding-bottom: 18px;
+        }
+
+        .cat-header i {
+            font-size: 2.8rem;
+            color: var(--terracotta);
+            background: #fdede4;
+            padding: 12px;
+            border-radius: 60%;
+        }
+
+        .cat-header h3 {
+            font-size: 2rem;
+            font-weight: 550;
+            color: var(--olive-green);
+        }
+
+        .dish-list {
+            list-style: none;
+        }
+
+        .dish-list li {
+            font-size: 1.25rem;
+            padding: 12px 0 12px 32px;
+            border-bottom: 1px solid #ffe8dd;
+            position: relative;
+            font-weight: 450;
+            color: #3d3129;
+        }
+
+        .dish-list li:last-child {
+            border-bottom: none;
+        }
+
+        .dish-list li:before {
+            content: "●";
+            color: var(--deep-ochre);
+            font-size: 1.3rem;
+            position: absolute;
+            left: 0;
+            top: 9px;
+        }
+
+        .extra-option {
+            font-style: italic;
+            color: var(--terracotta);
+            font-weight: 500;
+            margin-top: 20px;
+            background: #fcf3ea;
+            padding: 12px 18px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        /* why love us (features) */
+        .features {
+            background: #fff3ea;
+            padding: 60px 0;
+            margin: 30px 0;
+            border-radius: 120px 0 120px 0;
+        }
+
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-item {
+            flex: 1 1 200px;
+            max-width: 250px;
+        }
+
+        .feature-item i {
+            font-size: 2.8rem;
+            color: var(--terracotta);
+            background: white;
+            padding: 18px;
+            border-radius: 60px;
+            box-shadow: 0 8px 0 #cfb097;
+            margin-bottom: 18px;
+        }
+
+        .feature-item p {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #2f241e;
+        }
+
+        /* delivery strip & contact (WhatsApp) */
+        .delivery-block {
+            background: linear-gradient(135deg, var(--terracotta) 0%, #b36040 100%);
+            color: white;
+            border-radius: 60px;
+            padding: 40px 40px;
+            margin: 50px 0 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 24px 30px -16px #ac5d3e;
+        }
+
+        .delivery-text h4 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .delivery-text p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .whatsapp-big {
+            background: #25D366;
+            color: white;
+            padding: 18px 36px;
+            border-radius: 60px;
+            font-size: 2.1rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 4px 0 #1a5f4a;
+            transition: 0.2s;
+        }
+
+        .whatsapp-big i {
+            font-size: 2.4rem;
+        }
+
+        .whatsapp-big:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+            box-shadow: 0 8px 0 #0e6b5c;
+        }
+
+        /* footer */
+        .footer {
+            background: #1f1612;
+            color: #ddd0c5;
+            padding: 36px 0;
+            margin-top: 60px;
+            border-radius: 60px 60px 0 0;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .footer small {
+            font-size: 1rem;
+        }
+
+        .footer a {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* responsiveness */
+        @media (max-width: 700px) {
+            .hero h2 { font-size: 2rem; }
+            .delivery-block { flex-direction: column; text-align: center; gap: 25px; }
+            .whatsapp-big { font-size: 1.6rem; padding: 14px 28px; }
+            .section-title { font-size: 2rem; }
+        }
+
+        @media (max-width: 450px) {
+            .navbar .container { flex-direction: column; gap: 12px; }
+            .logo h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- header with logo + WhatsApp CTA -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <h1>OLAOLUWA FOODS LTD</h1>
+            <span>Premium African Cuisine & Pastries</span>
+        </div>
+        <!-- WhatsApp link -->
+        <a href="https://wa.me/447407210849" target="_blank" class="nav-cta"><i class="fab fa-whatsapp"></i> 447407210849</a>
+    </div>
+</nav>
+
+<!-- main content -->
+<main>
+    <!-- hero: EXPERIENCE THE RICH TASTE ... -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2><i class="fas fa-utensils"></i> EXPERIENCE THE RICH TASTE OF AFRICA <br> ELEGANTLY PREPARED.</h2>
+            <p>At Olaoluwa Foods Ltd, we don’t just cook food — we craft unforgettable flavours. Every dish is freshly prepared using quality ingredients and authentic African recipes, delivering a luxurious home style taste you’ll keep coming back for.</p>
+        </div>
+    </section>
+
+    <!-- FOOD GALLERY SECTION – images of listed dishes (exactly as requested) -->
+    <section class="gallery-section container">
+        <h2 class="section-title">A taste of our dishes</h2>
+        <div class="gallery-grid">
+            <!-- Each figure uses Unsplash random food images relevant to the dish name -->
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?jollof" alt="Jollof Rice" loading="lazy">
+                <figcaption>Jollof Rice</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?ewa+aganyin" alt="Ewa Aganyin" loading="lazy">
+                <figcaption>Ewa Aganyin</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?moin+moin" alt="Moin Moin" loading="lazy">
+                <figcaption>Moin Moin</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?asaro+yam" alt="Asaro" loading="lazy">
+                <figcaption>Asaro (Yam Porridge)</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?abula" alt="Abula" loading="lazy">
+                <figcaption>Abula</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?ofada+sauce" alt="Ayamase" loading="lazy">
+                <figcaption>Ayamase (Ofada)</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?efo+riro" alt="Efo Riro" loading="lazy">
+                <figcaption>Efo Riro</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?peppered+turkey" alt="Peppered Turkey" loading="lazy">
+                <figcaption>Peppered Turkey</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?meat+pie" alt="Meat Pie" loading="lazy">
+                <figcaption>Meat Pie</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://source.unsplash.com/featured/300x200?puff+puff" alt="Puff Puff" loading="lazy">
+                <figcaption>Puff Puff</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- signature dishes & premium pastries (two columns) -->
+    <section class="menu-section container">
+        <div class="menu-grid">
+            <!-- left: Signature African Dishes -->
+            <div class="menu-category">
+                <div class="cat-header">
+                    <i class="fas fa-drumstick-bite"></i>
+                    <h3>Signature African Dishes</h3>
+                </div>
+                <ul class="dish-list">
+                    <li>Jollof Rice & Fried Rice</li>
+                    <li>Ewa Aganyin</li>
+                    <li>Moin Moin</li>
+                    <li>Asaro (Yam Porridge)</li>
+                    <li>Abula</li>
+                    <li>Ayamase (Ofada Sauce)</li>
+                    <li>Efo Riro</li>
+                    <li>Peppered Turkey</li>
+                    <li>Peppered Assorted Meat</li>
+                    <li style="font-weight: 600; color: var(--terracotta);">And More Mouth‑watering Options</li>
+                </ul>
+                <div class="extra-option"><i class="fas fa-spoon"></i> 100% fresh, always</div>
+            </div>
+            <!-- right: Premium Pastries & Snacks -->
+            <div class="menu-category">
+                <div class="cat-header">
+                    <i class="fas fa-cake"></i>
+                    <h3>Premium Pastries & Snacks</h3>
+                </div>
+                <ul class="dish-list">
+                    <li>Meat Pie</li>
+                    <li>Spring Rolls</li>
+                    <li>Puff Puff</li>
+                    <li>Shawama</li>
+                    <li>And Many More</li>
+                </ul>
+                <div class="extra-option"><i class="fas fa-mug-hot"></i> Freshly baked daily</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY OUR CUSTOMERS LOVE US (exact bullet points) -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--soft-black);">WHY OUR CUSTOMERS LOVE US</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Authentic African flavours with a premium touch</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-fish"></i>
+                    <p>Freshly cooked, never compromised on quality</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-glass-cheers"></i>
+                    <p>Ideal for events, parties, offices & family meals</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-star"></i>
+                    <p>Beautifully prepared, richly flavoured dishes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UK WIDE DELIVERY + WHATSAPP (exactly from image, now with WhatsApp link) -->
+    <div class="container">
+        <div class="delivery-block">
+            <div class="delivery-text">
+                <h4>🇬🇧 UK Wide Delivery Available</h4>
+                <p>Retail, Bulk Order and Catering</p>
+            </div>
+            <a href="https://wa.me/447407210849" target="_blank" class="whatsapp-big">
+                <i class="fab fa-whatsapp"></i> 447407210849
+            </a>
+        </div>
+    </div>
+
+    <!-- subtle reminder of the brand philosophy (optional) -->
+    <div class="container philosophy">
+        <div class="philosophy-card">
+            <p>We don’t just cook food — we craft unforgettable flavours. Authentic, rich, and made with love.</p>
+        </div>
+    </div>
+</main>
+
+<!-- footer with WhatsApp and contact -->
+<footer class="footer">
+    <div class="container">
+        <small>© OLAOLUWA FOODS LTD — Premium African Cuisine & Pastries</small>
+        <div>
+            <a href="https://wa.me/447407210849" target="_blank"><i class="fab fa-whatsapp"></i> +44 7407 210849</a>
+            <span style="margin: 0 12px; opacity:0.4;">|</span>
+            <a href="#"><i class="fas fa-map-pin"></i> UK Wide</a>
+        </div>
+    </div>
+</footer>
+
+<!-- small backlink for design integrity (optional) -->
+<div style="text-align:center; font-size:0.8rem; margin:8px; color:#b9a089;">Olaoluwa Foods — rich taste of Africa, elegantly prepared</div>
+</body>
+</html>
